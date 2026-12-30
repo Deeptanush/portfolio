@@ -221,6 +221,53 @@ class PortfolioApp {
         </div>
       </section>
 
+      <!-- Development Process Preview Strip (Start → End) -->
+      <section class="process-preview-section">
+        <div class="section-divider-bar">
+          <span class="divider-gem">◆</span>
+          <span class="divider-title">DESIGN PROCESS // START TO END (7 STAGES)</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="process-preview-card">
+          <div class="process-preview-top">
+            <div>
+              <h3 class="process-preview-heading">From First Whiteboard Blockout to Shipped Build</h3>
+              <p class="process-preview-sub">Complete end-to-end breakdown authored by Deep Tanush: narrative scripts, multi-era floorplan evolution, 14-puzzle cross-timeline flowcharts, cipher/math design, scoping &amp; SFX checklists, playtest revisions, and real design problems &amp; solutions.</p>
+            </div>
+            <button class="game-action-btn primary btn-open-process" data-project-id="${project.id}">
+              <span class="btn-pip">◆</span>
+              <span>EXPLORE FULL PROCESS</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="process-preview-thumbs">
+            <div class="pp-thumb-item lightbox-trigger" data-full="assets/images/process/wb-blockout-raw.png" data-caption="Stage 02A — Raw monochrome spatial blockout establishing the central corridor, lift, and side-room bays.">
+              <div class="pp-thumb-frame paper-frame"><img src="assets/images/process/wb-blockout-raw.png" alt="Raw spatial blockout" loading="lazy" /></div>
+              <span class="pp-thumb-label">01 // RAW BLOCKOUT</span>
+            </div>
+            <div class="pp-thumb-item lightbox-trigger" data-full="assets/images/process/wb-floorplan-schematics.png" data-caption="Stage 02B — Multi-timeline schematic layouts reusing the same Lift + Stairs footprint across Past, Present, and Future.">
+              <div class="pp-thumb-frame paper-frame"><img src="assets/images/process/wb-floorplan-schematics.png" alt="Multi-era floorplan schematics" loading="lazy" /></div>
+              <span class="pp-thumb-label">02 // ERA FLOORPLANS</span>
+            </div>
+            <div class="pp-thumb-item lightbox-trigger" data-full="assets/images/process/wb-flowchart-full.png" data-caption="Stage 03 — Complete 'Flow Of The Game' cross-timeline puzzle dependency chart linking Past, Present, and Future.">
+              <div class="pp-thumb-frame paper-frame"><img src="assets/images/process/wb-flowchart-full.png" alt="Flow of the game chart" loading="lazy" /></div>
+              <span class="pp-thumb-label">03 // PUZZLE FLOWCHART</span>
+            </div>
+            <div class="pp-thumb-item lightbox-trigger" data-full="assets/images/process/wb-playtest-revisions.png" data-caption="Stage 07 — Color-coded playtest revision log documenting clue updates and fixes before release.">
+              <div class="pp-thumb-frame paper-frame"><img src="assets/images/process/wb-playtest-revisions.png" alt="Playtest revision notes" loading="lazy" /></div>
+              <span class="pp-thumb-label">04 // PLAYTEST REVISIONS</span>
+            </div>
+          </div>
+
+          <div class="process-stage-pills">
+            ${project.process.stages.map(s => `<button type="button" class="stage-mini-pill btn-open-stage" data-project-id="${project.id}" data-stage-id="${s.id}"><strong>${s.step.replace('STAGE ', '')}</strong> ${s.phase}</button>`).join('')}
+            <button type="button" class="stage-mini-pill stage-mini-pill-accent btn-open-stage" data-project-id="${project.id}" data-stage-id="problems-solutions"><strong>+</strong> PROBLEMS &amp; SOLUTIONS</button>
+          </div>
+        </div>
+      </section>
+
       <!-- Interactive Gallery Reel -->
       <section class="gallery-reel-section">
         <div class="section-divider-bar">
@@ -249,14 +296,37 @@ class PortfolioApp {
       });
     });
 
+    // Hook click to jump directly to Process Timeline inside case study
+    grid.querySelectorAll('.btn-open-process').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-project-id');
+        this.openProject(id, 'process-timeline');
+      });
+    });
+
+    // Hook click on mini stage pills to jump directly to that stage
+    grid.querySelectorAll('.btn-open-stage').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-project-id');
+        const stageId = btn.getAttribute('data-stage-id');
+        this.openProject(id, stageId);
+      });
+    });
+
     this.setupLightboxTriggers();
     this.setupAudioTriggers();
   }
 
-  openProject(projectId) {
+  openProject(projectId, scrollToId = null) {
     const project = PROJECTS_DATA.find(p => p.id === projectId) || PROJECTS_DATA[0];
     this.currentProjectId = project.id;
-    window.location.hash = `project/${project.id}`;
+    const targetHash = scrollToId ? `project/${project.id}/${scrollToId === 'process-timeline' ? 'process' : scrollToId}` : `project/${project.id}`;
+    if (window.location.hash !== `#${targetHash}`) {
+      this._skipNextHash = true;
+      window.location.hash = targetHash;
+    }
     window.GameAudio.playSelect();
 
     const detailContainer = document.getElementById('project-detail-view');
@@ -342,11 +412,25 @@ class PortfolioApp {
             <p class="section-body-text">${project.overview}</p>
           </section>
 
-          <!-- MY DESIGN Section -->
+          <!-- MY DESIGN Section (Expanded) -->
           <section class="doc-section">
             <div class="section-badge"><span class="gem-pip">◆</span> 02 // MY DESIGN</div>
             <h2 class="doc-section-title">MY DESIGN</h2>
             <p class="section-body-text">${project.myDesign}</p>
+
+            ${project.myDesignExtended && project.myDesignExtended.length ? `
+              <div class="design-pillars-detailed">
+                ${project.myDesignExtended.map((pillar, idx) => `
+                  <div class="design-detail-card">
+                    <div class="dd-header">
+                      <span class="dd-num">0${idx + 1}</span>
+                      <h3 class="dd-heading">${pillar.heading}</h3>
+                    </div>
+                    <p class="dd-text">${pillar.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
           </section>
 
           <!-- GAMEPLAY Section -->
@@ -370,15 +454,55 @@ class PortfolioApp {
             </div>
           </section>
 
-          <!-- LEVEL DESIGN Section -->
+          <!-- LEVEL DESIGN Section (Expanded) -->
           <section class="doc-section">
             <div class="section-badge"><span class="gem-pip">◆</span> 04 // LEVEL DESIGN</div>
             <h2 class="doc-section-title">LEVEL DESIGN</h2>
             <p class="section-body-text">${project.levelDesign.summary}</p>
 
+            ${project.levelDesign.paragraphs && project.levelDesign.paragraphs.length ? `
+              <div class="level-design-prose">
+                ${project.levelDesign.paragraphs.map(p => {
+                  const splitIdx = p.indexOf(':');
+                  if (splitIdx > 0 && splitIdx < 48) {
+                    return `<p class="section-body-text ld-para"><strong class="ld-lead">${p.slice(0, splitIdx + 1)}</strong>${p.slice(splitIdx + 1)}</p>`;
+                  }
+                  return `<p class="section-body-text ld-para">${p}</p>`;
+                }).join('')}
+              </div>
+            ` : ''}
+
             <ul class="design-feature-list">
-              ${project.levelDesign.highlights.map(h => `<li><span class="list-bullet">›</span> ${h}</li>`).join('')}
+              ${project.levelDesign.highlights.map(h => `<li><span class="list-bullet">›</span> <span>${h}</span></li>`).join('')}
             </ul>
+
+            ${project.levelDesign.roomMatrix && project.levelDesign.roomMatrix.length ? `
+              <div class="stage-subgroup ld-matrix-block">
+                <div class="subgroup-label">◆ ROOM-BY-ROOM MULTI-TIMELINE MAPPING (SHARED FOOTPRINT)</div>
+                <div class="ld-matrix-wrap">
+                  <table class="ld-room-table">
+                    <thead>
+                      <tr>
+                        <th>ROOM SLOT</th>
+                        <th>PAST // NAZI HQ</th>
+                        <th>PRESENT // COLLEGE</th>
+                        <th>FUTURE // ANTI-NAZI HQ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${project.levelDesign.roomMatrix.map(row => `
+                        <tr>
+                          <td class="ld-slot-cell">${row.slot}</td>
+                          <td>${row.past}</td>
+                          <td>${row.present}</td>
+                          <td>${row.future}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
 
             <div class="media-grid blueprint-grid">
               ${project.levelDesign.media.map(m => `
@@ -395,20 +519,223 @@ class PortfolioApp {
             </div>
           </section>
 
-          <!-- PROCESS Section -->
-          <section class="doc-section">
-            <div class="section-badge"><span class="gem-pip">◆</span> 05 // PROCESS</div>
-            <h2 class="doc-section-title">PROCESS</h2>
+          <!-- PROCESS Section (Start-to-End Development Timeline) -->
+          <section class="doc-section" id="process-timeline">
+            <div class="section-badge"><span class="gem-pip">◆</span> 05 // END-TO-END PROCESS</div>
+            <h2 class="doc-section-title">DEVELOPMENT PROCESS (START TO END)</h2>
             <p class="section-body-text">${project.process.summary}</p>
-            
-            <ul class="design-feature-list">
-              ${project.process.highlights.map(h => `<li><span class="list-bullet">›</span> ${h}</li>`).join('')}
-            </ul>
+
+            <!-- Quick Stage Jump Bar -->
+            <nav class="process-jump-bar" aria-label="Development Process Stages">
+              ${(project.process.stages || []).map(st => `
+                <button type="button" class="process-jump-chip" data-scroll-target="${st.id}">
+                  <span class="chip-num">${st.step.replace('STAGE ', '')}</span>
+                  <span>${st.phase}</span>
+                </button>
+              `).join('')}
+            </nav>
+
+            <!-- Vertical Development Timeline -->
+            <div class="process-timeline">
+              ${(project.process.stages || []).map(st => `
+                <article class="process-stage-card" id="${st.id}">
+                  <div class="stage-rail-node" aria-hidden="true"></div>
+
+                  <div class="stage-card-header">
+                    <span class="stage-step-tag">${st.step} // ${st.phase}</span>
+                    <h3 class="stage-card-title">${st.title}</h3>
+                  </div>
+
+                  <p class="stage-card-summary">${st.summary}</p>
+
+                  ${st.callouts && st.callouts.length ? `
+                    <div class="stage-callouts-row">
+                      ${st.callouts.map(c => `
+                        <div class="stage-callout-pill">
+                          <span class="sc-val">${c.value}</span>
+                          <span class="sc-lbl">${c.label}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${st.details && st.details.length ? `
+                    <ul class="design-feature-list stage-bullet-list">
+                      ${st.details.map(d => `<li><span class="list-bullet">›</span> <span>${d}</span></li>`).join('')}
+                    </ul>
+                  ` : ''}
+
+                  ${st.flowStrip ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ ${st.flowStrip.title}</div>
+                      <div class="stage-media-grid cols-2">
+                        ${st.flowStrip.steps.map(m => `
+                          <div class="media-card process-media-card paper-card lightbox-trigger" data-full="${m.src}" data-caption="${m.caption}">
+                            <div class="process-media-tag">${m.label}</div>
+                            <img src="${m.src}" alt="${m.label}" class="media-card-img" loading="lazy" />
+                            <div class="inspect-badge"><span>INSPECT [ZOOM]</span></div>
+                            <p class="media-caption">${m.caption}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${st.eraRenders && st.eraRenders.length ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ 2C // FURNISHED TOP-DOWN LAYOUTS (PAST / PRESENT / FUTURE)</div>
+                      <div class="stage-media-grid cols-3">
+                        ${st.eraRenders.map(r => `
+                          <div class="media-card process-media-card paper-card lightbox-trigger" data-full="${r.src}" data-caption="${r.era} — ${r.caption}">
+                            <div class="process-media-tag">${r.era}</div>
+                            <img src="${r.src}" alt="${r.era} Top-Down Map" class="media-card-img topdown-img" loading="lazy" />
+                            <div class="inspect-badge"><span>ZOOM</span></div>
+                            <p class="media-caption">${r.caption}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${st.bridges && st.bridges.length ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ CROSS-TIMELINE PUZZLE DEPENDENCIES</div>
+                      <div class="bridges-grid">
+                        ${st.bridges.map(b => `
+                          <div class="bridge-card">
+                            <span class="bridge-route">${b.route}</span>
+                            <p class="bridge-desc">${b.desc}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${st.media && st.media.length ? `
+                    <div class="stage-media-grid ${st.media.length === 1 ? 'cols-1 single-narrow' : (st.media.length === 3 ? 'cols-3' : 'cols-2')}">
+                      ${st.media.map(m => `
+                        <div class="media-card process-media-card ${m.paper ? 'paper-card' : ''} lightbox-trigger" data-full="${m.src}" data-caption="${m.caption}">
+                          ${m.tag ? `<div class="process-media-tag">${m.tag}</div>` : ''}
+                          <img src="${m.src}" alt="${m.tag || st.title}" class="media-card-img" loading="lazy" />
+                          <div class="inspect-badge"><span>INSPECT [ZOOM]</span></div>
+                          <p class="media-caption">${m.caption}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${st.eraCharts && st.eraCharts.length ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ INDIVIDUAL ERA FLOWCHARTS (CLICK TO ZOOM)</div>
+                      <div class="stage-media-grid cols-3">
+                        ${st.eraCharts.map(ec => `
+                          <div class="media-card process-media-card paper-card lightbox-trigger" data-full="${ec.src}" data-caption="${ec.era} — ${ec.caption}">
+                            <div class="process-media-tag">${ec.era}</div>
+                            <img src="${ec.src}" alt="${ec.era} Flowchart" class="media-card-img" loading="lazy" />
+                            <div class="inspect-badge"><span>ZOOM</span></div>
+                            <p class="media-caption">${ec.caption}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${st.isPrototypeSlot ? `
+                    ${st.prototypeMedia && st.prototypeMedia.length ? `
+                      <div class="stage-media-grid cols-2">
+                        ${st.prototypeMedia.map(pm => `
+                          <div class="media-card process-media-card lightbox-trigger" data-full="${pm.src}" data-caption="${pm.caption}">
+                            ${pm.tag ? `<div class="process-media-tag">${pm.tag}</div>` : ''}
+                            <img src="${pm.src}" alt="${pm.caption}" class="media-card-img" loading="lazy" />
+                            <div class="inspect-badge"><span>INSPECT [ZOOM]</span></div>
+                            <p class="media-caption">${pm.caption}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : `
+                      <div class="prototype-slot-banner">
+                        <span class="proto-pip">◆</span>
+                        <div>
+                          <div class="proto-title">EARLY PROTOTYPE SCREENSHOTS — READY TO SLOT IN</div>
+                          <p class="proto-desc">Reserved section for early in-engine Unity whiteboxes, blockout captures, and prototype test builds.</p>
+                        </div>
+                      </div>
+                    `}
+                  ` : ''}
+
+                  ${st.scopeMatrix ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ ASSET SCOPE &amp; CUT TRACKER (FROM ROOM CHECKLISTS)</div>
+                      <div class="scope-matrix-grid">
+                        <div class="scope-col shipped">
+                          <div class="scope-col-title">✓ KEY SHIPPED / INTERACTABLE</div>
+                          <ul>${st.scopeMatrix.shipped.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="scope-col pending">
+                          <div class="scope-col-title">○ PARTIAL / PENDING ITEMS</div>
+                          <ul>${st.scopeMatrix.pending.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                        <div class="scope-col cut">
+                          <div class="scope-col-title">× CUT / SCOPED OUT</div>
+                          <ul>${st.scopeMatrix.cut.map(i => `<li>${i}</li>`).join('')}</ul>
+                        </div>
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${st.revisionLog && st.revisionLog.length ? `
+                    <div class="stage-subgroup">
+                      <div class="subgroup-label">◆ PLAYTEST REVISION TRACKER</div>
+                      <div class="revision-log-list">
+                        ${st.revisionLog.map(rv => `
+                          <div class="revision-row">
+                            <span class="rev-item">${rv.item}</span>
+                            <span class="rev-badge ${rv.tone}">${rv.status}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </article>
+              `).join('')}
+            </div>
           </section>
+
+          <!-- PROBLEMS & SOLUTIONS Section -->
+          ${project.problemsSolutions ? `
+            <section class="doc-section" id="problems-solutions">
+              <div class="section-badge"><span class="gem-pip">◆</span> 06 // PROBLEMS &amp; SOLUTIONS</div>
+              <h2 class="doc-section-title">DESIGN CHALLENGES &amp; SOLUTIONS</h2>
+              <p class="section-body-text">${project.problemsSolutions.summary}</p>
+
+              <div class="problems-grid">
+                ${project.problemsSolutions.items.map(item => `
+                  <article class="ps-card">
+                    <div class="ps-top">
+                      <span class="ps-num">ISSUE ${item.number}</span>
+                      <span class="ps-cat">${item.category}</span>
+                    </div>
+                    <div class="ps-block problem">
+                      <span class="ps-label">! PROBLEM FACED</span>
+                      <p class="ps-text">${item.problem}</p>
+                    </div>
+                    <div class="ps-block solution">
+                      <span class="ps-label">✓ DESIGN SOLUTION</span>
+                      <p class="ps-text">${item.solution}</p>
+                    </div>
+                    <div class="ps-impact">
+                      <span class="ps-impact-lbl">RESULT:</span>
+                      <span>${item.impact}</span>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
 
           <!-- FINAL RESULT Section -->
           <section class="doc-section">
-            <div class="section-badge"><span class="gem-pip">◆</span> 06 // FINAL RESULT</div>
+            <div class="section-badge"><span class="gem-pip">◆</span> 07 // FINAL RESULT</div>
             <h2 class="doc-section-title">FINAL RESULT</h2>
             <p class="section-body-text">${project.finalResult.summary}</p>
 
@@ -448,7 +775,29 @@ class PortfolioApp {
     contactView.classList.add('hidden');
     detailContainer.classList.remove('hidden');
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (scrollToId) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(scrollToId);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 90;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Hook stage jump chips inside Process Timeline
+    detailContainer.querySelectorAll('.process-jump-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const targetId = chip.getAttribute('data-scroll-target');
+        const target = document.getElementById(targetId);
+        if (target) {
+          window.GameAudio.playClick();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
 
     document.getElementById('btn-back-works').addEventListener('click', () => {
       this.closeProject();
@@ -517,7 +866,10 @@ class PortfolioApp {
   handleInitialRoute() {
     const hash = window.location.hash.replace('#', '');
     if (hash.startsWith('project/')) {
-      this.openProject(hash.replace('project/', ''));
+      const parts = hash.replace('project/', '').split('/');
+      const projectId = parts[0];
+      const subSection = parts[1] === 'process' ? 'process-timeline' : (parts[1] || null);
+      this.openProject(projectId, subSection);
     } else if (hash === 'about') {
       this.switchTab('about');
     } else if (hash === 'resume') {
@@ -575,6 +927,10 @@ class PortfolioApp {
     });
 
     window.addEventListener('hashchange', () => {
+      if (this._skipNextHash) {
+        this._skipNextHash = false;
+        return;
+      }
       this.handleInitialRoute();
     });
 
