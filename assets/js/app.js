@@ -268,6 +268,24 @@ class PortfolioApp {
         </div>
       </section>
 
+      <!-- Interactive Gallery Reel -->
+      <section class="gallery-reel-section">
+        <div class="section-divider-bar">
+          <span class="divider-gem">◆</span>
+          <span class="divider-title">DEVELOPER ENVIRONMENT ARCHIVE</span>
+          <span class="divider-line"></span>
+        </div>
+        <div class="gallery-reel-grid">
+          ${project.gameplay.media.map(m => `
+            <div class="gallery-reel-item lightbox-trigger" data-full="${m.src}" data-caption="${m.caption}">
+              <img src="${m.src}" alt="${m.caption}" class="gallery-reel-img" loading="lazy" />
+              <div class="gallery-hover-badge"><span>INSPECT [◆]</span></div>
+              <p class="gallery-reel-caption">${m.caption}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
       <!-- Work In Progress Projects Showcase -->
       <section class="wip-projects-section" aria-label="Work in Progress Projects">
         <div class="section-divider-bar">
@@ -298,24 +316,6 @@ class PortfolioApp {
                 <p class="wip-desc">${wp.description}</p>
               </div>
             </article>
-          `).join('')}
-        </div>
-      </section>
-
-      <!-- Interactive Gallery Reel -->
-      <section class="gallery-reel-section">
-        <div class="section-divider-bar">
-          <span class="divider-gem">◆</span>
-          <span class="divider-title">DEVELOPER ENVIRONMENT ARCHIVE</span>
-          <span class="divider-line"></span>
-        </div>
-        <div class="gallery-reel-grid">
-          ${project.gameplay.media.map(m => `
-            <div class="gallery-reel-item lightbox-trigger" data-full="${m.src}" data-caption="${m.caption}">
-              <img src="${m.src}" alt="${m.caption}" class="gallery-reel-img" loading="lazy" />
-              <div class="gallery-hover-badge"><span>INSPECT [◆]</span></div>
-              <p class="gallery-reel-caption">${m.caption}</p>
-            </div>
           `).join('')}
         </div>
       </section>
