@@ -2891,6 +2891,132 @@ body.game-hud-active .reception-card {
   background: rgba(245, 158, 11, 0.08);
 }
 
+/* ==========================================================================
+   HOMEPAGE: WORK IN PROGRESS PROJECTS
+   ========================================================================== */
+
+.wip-projects-section {
+  margin-bottom: 3rem;
+}
+
+.wip-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .wip-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .wip-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wip-card {
+  background: rgba(13, 17, 26, 0.88);
+  border: 1px solid var(--border-game);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--trans-fast), transform var(--trans-fast), box-shadow var(--trans-fast);
+}
+
+.wip-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(245, 158, 11, 0.08);
+}
+
+.wip-card-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.12), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 24px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 24px),
+    #080b12;
+  border-bottom: 1px solid var(--border-game);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wip-status-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 0.22rem 0.55rem;
+  border-radius: 2px;
+}
+
+.wip-tag-pill {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: rgba(7, 9, 14, 0.85);
+  border: 1px solid var(--border-game);
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+}
+
+.wip-emblem {
+  color: var(--gold-primary);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.28));
+  transition: transform var(--trans-fast), opacity var(--trans-fast);
+}
+
+.wip-card:hover .wip-emblem {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.wip-card-body {
+  padding: 1.2rem 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wip-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+}
+
+.wip-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.wip-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
 .hidden {
   display: none !important;
 }

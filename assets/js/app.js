@@ -268,6 +268,61 @@ class PortfolioApp {
         </div>
       </section>
 
+      <!-- Work In Progress Projects Showcase -->
+      <section class="wip-projects-section" aria-label="Work in Progress Projects">
+        <div class="section-divider-bar">
+          <span class="divider-gem">◆</span>
+          <span class="divider-title">WORK IN PROGRESS // UPCOMING PROJECTS</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="wip-projects-grid">
+          ${WIP_PROJECTS.map(wp => `
+            <article class="wip-card">
+              <div class="wip-card-art">
+                <div class="thumb-corner top-left"></div>
+                <div class="thumb-corner top-right"></div>
+                <div class="thumb-corner bottom-left"></div>
+                <div class="thumb-corner bottom-right"></div>
+                <span class="wip-status-badge">${wp.status}</span>
+                <div class="wip-emblem" aria-hidden="true">
+                  ${wp.iconType === 'bow' ? `
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 10 C42 20 42 44 18 54" />
+                      <line x1="18" y1="10" x2="18" y2="54" stroke-dasharray="3 3" opacity="0.7" />
+                      <line x1="10" y1="32" x2="52" y2="32" />
+                      <polyline points="44,25 53,32 44,39" />
+                      <polyline points="14,28 9,32 14,36" />
+                    </svg>
+                  ` : wp.iconType === 'slot' ? `
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="8" y="14" width="48" height="36" rx="5" />
+                      <rect x="14" y="21" width="10" height="22" rx="2" />
+                      <rect x="27" y="21" width="10" height="22" rx="2" />
+                      <rect x="40" y="21" width="10" height="22" rx="2" />
+                      <line x1="56" y1="30" x2="61" y2="20" />
+                      <circle cx="61" cy="18" r="2.2" fill="currentColor" />
+                    </svg>
+                  ` : `
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="32" cy="32" r="20" stroke-dasharray="4 4" opacity="0.65" />
+                      <polygon points="32,12 37,27 52,32 37,37 32,52 27,37 12,32 27,27" />
+                      <circle cx="32" cy="32" r="4" fill="currentColor" />
+                    </svg>
+                  `}
+                </div>
+                <span class="wip-tag-pill">${wp.tag}</span>
+              </div>
+              <div class="wip-card-body">
+                <span class="wip-meta">${wp.meta}</span>
+                <h3 class="wip-title">${wp.title}</h3>
+                <p class="wip-desc">${wp.description}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
       <!-- Interactive Gallery Reel -->
       <section class="gallery-reel-section">
         <div class="section-divider-bar">

@@ -656,3 +656,34 @@ const TIMELINE_CHAMBERS = [
     description: "High-voltage mainframe servers, glowing cybernetic executive consoles, and high-tech timeline extraction nodes."
   }
 ];
+
+// Work-in-Progress Projects displayed on the homepage
+const WIP_PROJECTS = [
+  {
+    id: "wip-2d-bow-game",
+    title: "2D Bow Game",
+    tag: "2D PROTOTYPE",
+    status: "WORK IN PROGRESS",
+    iconType: "bow",
+    meta: "Game Design • Work in Progress",
+    description: "Currently in development. Project details, design process notes, and gameplay visuals coming soon."
+  },
+  {
+    id: "wip-slot-game",
+    title: "Slot Game",
+    tag: "SYSTEMS CONCEPT",
+    status: "WORK IN PROGRESS",
+    iconType: "slot",
+    meta: "Game Design • Concept & Mechanics",
+    description: "Early 3-reel slot machine concept exploring spin inputs and output mechanics. Full breakdown and visuals coming soon."
+  },
+  {
+    id: "wip-magic-game",
+    title: "Magic Game",
+    tag: "IN DEVELOPMENT",
+    status: "WORK IN PROGRESS",
+    iconType: "magic",
+    meta: "Game Design • Work in Progress",
+    description: "Currently in development. Project details, design process notes, and gameplay visuals coming soon."
+  }
+];
