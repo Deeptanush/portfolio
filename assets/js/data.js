@@ -187,7 +187,7 @@ const PROJECTS_DATA = [
       paragraphs: [
         "Spatial Anchoring & Cognitive Wayfinding: The central corridor acts as the primary navigation spine, with the Lift and Stairs locked in identical coordinates across all three timelines. Because every timeline descent drops players back into the same orientation, zero screen space is wasted on minimaps or glowing breadcrumb trails—environmental landmarks and era-specific lighting instantly communicate both where you are and when you are.",
         "Sightline Staging & First-Frame Readability: Doorways and key prop clusters are staged directly along entry sightlines so players register primary interactables the moment they enter a room. In the Past Military Intelligence chamber, the corkboard, Enigma station, and light table anchor the walls around a clean central movement path. In the Present Art Room, open floor circulation centers attention on the pedestal and statue trio. In the Future Control Room, high-contrast emissive terminals frame the holographic table so players read focal points from across the corridor.",
-        "Pacing & Contrast Between Chambers: Each timeline shifts architectural mood to match its puzzle pace. Past chambers feel compressed, concrete, and investigative—tuned for slow document reading, wire inspection, and cipher decoding. Present rooms feel brighter, wider, and more academic—moving players between open lecture seating, a structured lab bench, a hidden washroom-to-secret-room reveal, and a spacious gallery. Future chambers open into crisp, neon-trimmed cybernetic spaces designed for high-stakes wire-cutting, camera-feed synthesis, and vertical drone scouting.",
+        "Pacing & Contrast Between Chambers: Early playtests showed the initial layout felt too vast to explore, so I tightened the footprint by removing unnecessary filler spaces and added sprinting to speed up backtracking between timelines. Each era also shifts architectural mood to match its puzzle pace: Past chambers feel compressed, concrete, and investigative—tuned for slow document reading, wire inspection, and cipher decoding. Present rooms feel brighter, wider, and more academic—moving players between open lecture seating, a structured lab bench, a hidden washroom-to-secret-room reveal, and a spacious gallery. Future chambers open into crisp, neon-trimmed cybernetic spaces designed for high-stakes wire-cutting, camera-feed synthesis, and vertical drone scouting.",
         "Hidden Spaces & Vertical Curiosity: To reward thorough observation without confusing normal flow, secondary spaces sit directly behind believable everyday geometry—such as pushing a button on top of the commode in the Present Principal's washroom to enter the Morse-code-gated secret room housing the Mudra box, or directing the camera and drone views toward elevated conduits and angled screens."
       ],
       roomMatrix: [
@@ -478,7 +478,8 @@ const PROJECTS_DATA = [
           details: [
             "Chem Lab Board Formula Added: Placed explicit mixing equations directly on the board (SO3 + H2O → H2SO4 plus distractors SO3 + MgO → MgSO4 and H2O + CaO → Ca(OH)2) so players could deduce the acid recipe in-room.",
             "Visual Hint Upgrades: Updated book hints with photos, flagged 'Need bird's-eye view' on the board color hint and updated it, and flagged the Enigma puzzle text where extra clarity was still needed.",
-            "Extra Spatial Signifiers: Added the SOS Morse code hint, Board Game hint in the book, Drone symbol directly on the Art Puzzle (signaling drone vision use), and Hologram puzzle icons.",
+            "Extra Spatial Signifiers & Visibility: Added the SOS Morse code hint, Board Game hint in the book, Drone symbol directly on the Art Puzzle (signaling drone vision use), and Hologram puzzle icons—plus suggested an outline shader so players could clearly spot interactable objects.",
+            "Map Scale & Pacing Pass: After the map felt overly vast during exploration, redesigned it to be more compact by removing unnecessary spaces and added sprinting to keep cross-timeline backtracking snappy.",
             "Final Build: Shipped UI (Unwanted Internship) on itch.io with 90% bespoke custom 3D assets (zero generative AI) and an accompanying YouTube gameplay trailer."
           ],
           revisionLog: [
@@ -502,7 +503,7 @@ const PROJECTS_DATA = [
       ]
     },
     problemsSolutions: {
-      summary: "Every multi-timeline puzzle game hits friction between ambition, player clarity, and small-team scope. Below are the six real design problems encountered while building UI (Unwanted Internship)—documented straight from the project whiteboard—alongside the exact solutions engineered to fix them.",
+      summary: "Every multi-timeline puzzle game hits friction between ambition, player clarity, and small-team scope. Below are the eight real design problems encountered while building UI (Unwanted Internship)—drawn from the project whiteboard and live playtesting—alongside the exact solutions engineered to fix them.",
       items: [
         {
           number: "01",
@@ -545,6 +546,20 @@ const PROJECTS_DATA = [
           problem: "High-detail futuristic rooms (like the Control Room's holographic table, consoles, and wall monitors) risked unnecessary polygon bloat and slow turnaround for the 3D artists.",
           solution: "Authored lightweight technical breakdowns directly in the whiteboard checklist: built the holographic table as a simple chamfered cylinder with a semi-transparent emissive blue disc shader, and designed terminal consoles and monitors as clean inclined/rounded boxes with emissive faceplates.",
           impact: "Achieved strong sci-fi readability and crisp lighting contrast while keeping the 90% bespoke custom asset pipeline fast and performant."
+        },
+        {
+          number: "07",
+          category: "OBJECT AFFORDANCE & VISIBILITY",
+          problem: "Players were unable to reliably find interactable objects inside the detailed 3D rooms, causing them to walk past key puzzle props and miss important clues.",
+          solution: "Suggested implementing an outline shader to visually highlight interactable objects against the background environment without cluttering the screen with bulky UI prompts.",
+          impact: "Improved object discoverability and interaction confidence while keeping the game's clean, grounded visual atmosphere intact."
+        },
+        {
+          number: "08",
+          category: "MAP SCALE & TRAVERSAL PACING",
+          problem: "The early map layout felt too huge and vast to explore, dragging out backtracking between clues and slowing down overall puzzle pacing.",
+          solution: "Redesigned the map to be tighter and smaller by removing unnecessary empty spaces, and added a sprinting mechanic so players can move quickly across corridors and rooms.",
+          impact: "Eliminated dead walking time, tightened exploration rhythm, and kept player focus on solving cross-timeline puzzles."
         }
       ]
     },
