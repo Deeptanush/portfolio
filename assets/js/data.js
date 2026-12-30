@@ -417,12 +417,66 @@ const PROJECTS_DATA = [
           id: "stage-05",
           step: "STAGE 05",
           phase: "PROTOTYPING",
-          title: "Early In-Engine Prototypes & Whitebox Builds",
-          summary: "Translated the whiteboard layouts, puzzle dependencies, and interaction rules into early playable Unity builds—testing room scale, movement, camera sightlines, and puzzle triggers before final art and lighting passes.",
-          details: [],
+          title: "Early In-Engine Prototypes, 3D WIP Models & UV-Checker Tests",
+          summary: "Translated the whiteboard layouts, puzzle dependencies, and interaction rules into early playable Unity builds and custom 3D prop assets—progressing from raw greybox/whitebox room blockouts and clay/color-ID models into UV-checker verification, in-engine hologram UI testing, and final textured setpieces like the central Elevator Nexus.",
+          details: [
+            "Room Whiteboxing: Blocked out room dimensions, wall heights, and crate footprints directly in Unity to test first-person scale and sightlines before art production.",
+            "Hero Puzzle Props (Clay & Color-ID): Modeled key interactive contraptions—the Enigma Cipher Machine, Mudra Box & Sonnenrad Mudra relic, sliding 3×3 pedestal, and Armory weapon/crate sets—in Blender before texturing.",
+            "In-Engine UV & Hologram Tests: Imported exploded Armory crate/safe/pistol sets, directional 3×3 hologram UI controls, and the Future workstation console into Unity with UV-checker grids to validate texel density, animations, and shader readability.",
+            "Central Hub Finalization: Textured the wood-panel and brushed-brass Elevator Nexus with separated doors ready for opening/closing transition animations between timelines."
+          ],
           isPrototypeSlot: true,
           prototypeMedia: [
-            // Early prototype screenshots will be added here as soon as Deep Tanush shares them!
+            {
+              src: "assets/images/process/proto-01-unity-whitebox.png",
+              tag: "01 // UNITY WHITEBOX",
+              caption: "Early room blockout in Unity testing walls, doorway width, floor footprint, and placeholder crate placement."
+            },
+            {
+              src: "assets/images/process/proto-06-armory-crate-uv.jpg",
+              tag: "02 // EXPLODED UV TEST",
+              caption: "Armory Crate nested puzzle assembly—outer 2-key crate, inner padlock box, unscrewing dial safe, and Titler Pistol—during UV-checker layout."
+            },
+            {
+              src: "assets/images/process/proto-05-enigma-model.jpg",
+              tag: "03 // ENIGMA WIP MODEL",
+              caption: "Detailed untextured clay model of the Past Enigma Cipher Machine with hinged lid, internal wiring, rotors, lampboard, and key array."
+            },
+            {
+              src: "assets/images/process/proto-04-grid-pedestal.jpg",
+              tag: "04 // PEDESTAL BLOCKOUT",
+              caption: "Color-ID blockout model of the 3×3 interactive vertical puzzle pedestal used to validate sliding/rising block clearances."
+            },
+            {
+              src: "assets/images/process/proto-02-mudra-box-closed.png",
+              tag: "05 // MUDRA BOX (CLOSED)",
+              caption: "Early 3D model of the Present secret-room Mudra Box showing the 3 recessed top slots and front latch."
+            },
+            {
+              src: "assets/images/process/proto-03-mudra-box-open.jpg",
+              tag: "06 // MUDRA BOX (OPEN)",
+              caption: "Open-state test of the Mudra Box cradling the sculpted Sonnenrad Mudra relic earned from the Art Room puzzle."
+            },
+            {
+              src: "assets/images/process/proto-08-armory-weapons.jpg",
+              tag: "07 // ARMORY ASSET SHEET",
+              caption: "Color-ID prop pass for the Past Armory Room: stick/fragmentation grenades, pistols, knives, and rifle variants with detached magazines."
+            },
+            {
+              src: "assets/images/process/proto-07-hologram-ui.jpg",
+              tag: "08 // HOLOGRAM UI TEST",
+              caption: "In-engine Unity prototype of the 3×3 directional arrow hologram interface and physical button console over a UV-checker test floor."
+            },
+            {
+              src: "assets/images/process/proto-09-future-console-uv.jpg",
+              tag: "09 // CONSOLE SHADER WIP",
+              caption: "Future sci-fi workstation console tested against UV-checker walls with emissive side strips, animated robotic arm, and cyan hologram silhouette."
+            },
+            {
+              src: "assets/images/process/proto-10-elevator-nexus.jpg",
+              tag: "10 // ELEVATOR NEXUS",
+              caption: "Textured central Elevator Hub featuring warm wood paneling, patterned marble flooring, and detached brushed-brass doors for transition animations."
+            }
           ]
         },
         {

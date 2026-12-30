@@ -2428,6 +2428,23 @@ body.game-hud-active .reception-card {
   margin: auto 0;
 }
 
+.process-media-card:not(.paper-card) {
+  background: #0a0e17;
+  border-color: rgba(245, 158, 11, 0.22);
+}
+
+.process-media-card:not(.paper-card) .media-card-img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #070a10;
+  border-radius: 3px;
+}
+
+.process-media-card:not(.paper-card) .media-caption {
+  padding: 0.45rem 0.25rem 0.1rem;
+  margin-top: 0.4rem;
+}
+
 .process-media-card .topdown-img {
   max-height: 340px;
 }
