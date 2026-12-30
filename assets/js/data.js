@@ -10,7 +10,7 @@ const PORTFOLIO_CONFIG = {
   statusBadge: "AVAILABLE FOR ROLES // 2026",
   location: "REMOTE / ON-SITE",
   specialization: "3D Puzzle Systems • Level Architecture • Gameplay Mechanics",
-  aboutShort: "I am a Game Designer specializing in 3D puzzle systems, environmental storytelling, and player-centric mechanic design. From spatial drone exploration to multi-stage logic contraptions, I bridge narrative tension with tactile gameplay loops.",
+  aboutShort: "Hey, I'm Deep Tanush — a game designer who likes turning messy whiteboard ideas into things people actually enjoy playing.",
   contacts: {
     email: "deeptanush55@gmail.com",
     phone: "+91 9848325520",
@@ -27,7 +27,7 @@ const PORTFOLIO_CONFIG = {
     location: "Hyderabad, India (Available for Remote / Relocation)",
     itchGame: "https://itiskiruhere.itch.io/ui",
     itchProfile: "https://deeptanush.itch.io",
-    summary: "Creative and systems-driven Game Designer pursuing a B.A. in Game Design at Backstage Pass Institute of Gaming. Experienced in architecting 3D spatial puzzles, mechanic prototyping in Unity (C#), and environmental storytelling. Co-designer of 'UI (Unwanted Internship)', a released multi-timeline mystery on itch.io. Dedicated to player-centric feedback loops, intuitive spatial affordances, and bespoke craftsmanship.",
+    summary: "Game Designer and Level Designer pursuing a B.A. in Game Design at Backstage Pass Institute of Gaming. Built UI (Unwanted Internship), a shipped 3D mystery on itch.io, from first whiteboard flowcharts to final release. Currently prototyping BowShock, Slot Miner, and Elemental Duel in Unity.",
     skills: {
       gameDesign: [
         "Core Mechanic Prototyping",
@@ -89,12 +89,32 @@ const PORTFOLIO_CONFIG = {
         status: "Released on itch.io",
         link: "https://itiskiruhere.itch.io/ui",
         points: [
-          "Designed multi-timeline puzzle progression across 3 distinct eras (Retro Bunker, Chemistry Academy, Cybernetic Core) linked via a central tension-building elevator nexus.",
-          "Conceptualized and tuned the autonomous aerial AI Drone mechanic (ALP-07) for vertical reconnaissance and puzzle clue discovery.",
-          "Architected environmental deduction puzzles, including a clever meta puzzle where players reference visual UI components to deduce in-world solutions.",
-          "Greyboxed and staged level sightlines across all 3 chambers, directing player attention to interactables while preserving mystery.",
-          "Collaborated in a 5-member multidisciplinary team adhering to a strict 90% bespoke asset pipeline with zero generative AI."
+          "Designed 14 interconnected puzzles across 3 timelines (Past, Present, Future) linked by a central elevator hub, reusing one shared Lift + Stairs footprint to keep scope tight.",
+          "Wrote the opening Collector dialogue, 5 faculty bios, 18 team easter eggs, and a fourth-wall Developer/Designer fail-state cutscene so players never get soft-locked.",
+          "Built the 3x3 military rank Board Game math, Enigma cipher table, Chem Lab H2SO4 equation (+2 distractors), and drone-gated Art Room color puzzle.",
+          "Managed room prop checklists (cutting non-essential props + noting lightweight shaders) and an 18-cue SFX tracker (17/18 completed) inside a 90% bespoke, zero-AI asset pipeline.",
+          "Fixed real playtest issues: suggested an outline shader for interactables, shrunk the map & added sprinting for faster pacing, and upgraded clue hints across books, boards, and icons."
         ]
+      }
+    ],
+    wipProjects: [
+      {
+        title: "BowShock",
+        engine: "Unity 2D",
+        status: "Work in Progress",
+        desc: "Turn-based highland bow artillery with wind physics, destructible terrain craters, 3 arrow types (Broadhead, Split, Bomb), Online Match, VS AI (1v1 / 2v2), and 2P Hotseat."
+      },
+      {
+        title: "Slot Miner",
+        engine: "Unity 2D",
+        status: "Work in Progress",
+        desc: "Top-down slot-machine mining prototype: spin for tools like the Rusty Pickaxe or spawn slimes, mine gold ore, upgrade to Slot Mk.II, and slay 10 slimes to summon King Slime."
+      },
+      {
+        title: "Elemental Duel",
+        engine: "Unity 3D",
+        status: "Work in Progress",
+        desc: "3D cavern exploration paired with match-3 elemental duels—match gems to charge tiered Pyro Blast, Hydro Surge, Earth Barrier, and Lightning Bolt spells."
       }
     ]
   }

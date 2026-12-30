@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#07090e">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   
   <!-- Favicon / Minimal Game Diamond SVG -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%2307090e'/><polygon points='50,15 85,50 50,85 15,50' fill='%23f59e0b'/><circle cx='50' cy='50' r='10' fill='%2307090e'/></svg>">
@@ -109,37 +109,74 @@
     </article>
 
     <!-- ====================================================================
-         VIEW: ABOUT (Concise, Game Designer Focus)
+         VIEW: ABOUT (Human, Clear, Game Designer Flair)
          ==================================================================== -->
     <section id="about-view" class="view-panel hidden" aria-label="About Deep Tanush">
-      <div class="compact-view-container">
+      <div class="compact-view-container about-enhanced">
         <div class="view-section-header">
           <div class="header-pre-title">
             <span class="game-gem-pip">◆</span>
-            <span>DESIGN PROFILE</span>
+            <span>PLAYER PROFILE // ABOUT ME</span>
           </div>
           <h2 class="view-section-title">ABOUT</h2>
         </div>
 
         <p class="about-intro-lead" data-bind="aboutShort">
-          I am a Game Designer specializing in 3D puzzle systems, environmental storytelling, and player-centric mechanic design. From spatial drone exploration to multi-stage logic contraptions, I bridge narrative tension with tactile gameplay loops.
+          Hey, I'm Deep Tanush — a game designer who likes turning messy whiteboard ideas into things people actually enjoy playing.
         </p>
+
+        <div class="about-story-block">
+          <p class="about-story-p">
+            I'm studying Game Design at <strong>Backstage Pass Institute of Gaming</strong> in Hyderabad, and most of my time goes into the fun, picky parts of making a game click: how a puzzle teaches itself without a wall of text, why a corridor feels exciting instead of empty, and how one solid twist can hold an entire level together.
+          </p>
+          <p class="about-story-p">
+            I like starting on a blank whiteboard—sketching room layouts, connecting clues with arrows, throwing out ideas that don't work—and then getting a rough build into Unity as fast as possible so real people can play it and break it. When players get stuck or miss a clue, that's usually where the best design fixes come from.
+          </p>
+          <p class="about-story-p">
+            My shipped release so far is <strong>UI (Unwanted Internship)</strong>, a 3D puzzle mystery built with a 5-person team where I designed the whole puzzle flow, layouts, scripts, prop/SFX lists, and playtest fixes. Between bigger projects, I build smaller Unity prototypes just to test cool mechanics—right now that's <strong>BowShock</strong>, <strong>Slot Miner</strong>, and <strong>Elemental Duel</strong>.
+          </p>
+        </div>
+
+        <div class="about-meta-strip">
+          <div class="about-meta-chip"><span class="chip-gem">◆</span> B.A. Game Design (2023–2027)</div>
+          <div class="about-meta-chip"><span class="chip-gem">◆</span> Hyderabad, India</div>
+          <div class="about-meta-chip"><span class="chip-gem">◆</span> Unity • Blender • Whiteboarding</div>
+          <div class="about-meta-chip"><span class="chip-gem">◆</span> Puzzles, Systems &amp; Levels</div>
+        </div>
 
         <div class="about-disciplines">
           <div class="discipline-box">
             <div class="box-gem">◆</div>
-            <h3 class="discipline-title">SYSTEMS & MECHANICS</h3>
-            <p class="discipline-desc">Spatial drone controls, interactive puzzle decryptors, chemical synthesis loops, and input feel.</p>
+            <h3 class="discipline-title">PUZZLES &amp; MECHANICS</h3>
+            <p class="discipline-desc">Making clues feel fair, mixing different kinds of interactions so nothing gets stale, and building mechanics that actually connect to each other.</p>
           </div>
           <div class="discipline-box">
             <div class="box-gem">◆</div>
-            <h3 class="discipline-title">LEVEL DESIGN</h3>
-            <p class="discipline-desc">Chronological chamber architectures, sightline management, spatial pacing, and environmental affordances.</p>
+            <h3 class="discipline-title">LEVELS &amp; PACING</h3>
+            <p class="discipline-desc">Tight room layouts, clear sightlines, and cutting dead walking space—so players spend time playing instead of wandering around lost.</p>
           </div>
           <div class="discipline-box">
             <div class="box-gem">◆</div>
-            <h3 class="discipline-title">TECHNICAL PIPELINE</h3>
-            <p class="discipline-desc">Prototyping in Unity (C#) and Unreal Engine, bespoke 3D asset integration without generative AI, and playtest telemetry.</p>
+            <h3 class="discipline-title">PROTOTYPE &amp; FIX</h3>
+            <p class="discipline-desc">Sketching fast on whiteboards, building rough versions in Unity, watching where players get confused, and tweaking until it feels right.</p>
+          </div>
+        </div>
+
+        <div class="about-now-playing">
+          <div class="about-now-label"><span class="game-gem-pip">◆</span> CURRENTLY BUILDING</div>
+          <div class="about-now-list">
+            <div class="about-now-item">
+              <strong>BowShock</strong>
+              <span>2D wind &amp; crater bow artillery</span>
+            </div>
+            <div class="about-now-item">
+              <strong>Slot Miner</strong>
+              <span>Spin-to-mine survival prototype</span>
+            </div>
+            <div class="about-now-item">
+              <strong>Elemental Duel</strong>
+              <span>3D cavern + match-3 spell battles</span>
+            </div>
           </div>
         </div>
 
@@ -155,7 +192,7 @@
             <span class="btn-arrow">→</span>
           </button>
           <a href="https://itiskiruhere.itch.io/ui" target="_blank" rel="noopener" class="game-action-btn secondary">
-            <span>VIEW ON ITCH.IO</span>
+            <span>PLAY UI ON ITCH.IO</span>
             <span class="btn-arrow">↗</span>
           </a>
         </div>
@@ -305,12 +342,11 @@
             </p>
 
             <ul class="resume-bullet-list">
-              <li><strong>Multi-Timeline Progression:</strong> Designed the overarching puzzle progression architecture across 3 distinct chronological eras (Retro Bunker, Chemistry Academy, Cybernetic Core) connected via a central elevator hub.</li>
-              <li><strong>Aerial Drone Reconnaissance:</strong> Conceptualized and tuned the autonomous aerial AI Drone mechanic (ALP-07), giving players vertical exploration capability to scout inaccessible ducts and inspect environmental clues.</li>
-              <li><strong>Meta UI Deduction Puzzles:</strong> Authored in-world puzzle logic, including a clever meta puzzle where players reference visual UI components to deduce physical solutions.</li>
-              <li><strong>Sightline Staging & Level Layout:</strong> Greyboxed and staged level geometry across all 3 chambers, directing player sightlines to key interactables upon entry while preserving mystery.</li>
-              <li><strong>Playtest Telemetry & Balancing:</strong> Conducted iterative blind playtests to tune difficulty curves, ensuring cognitive tension resolves into rewarding eureka moments.</li>
-              <li><strong>Bespoke Asset Craftsmanship:</strong> Collaborated within a 5-member team maintaining a 90% bespoke 3D asset pipeline with zero generative AI.</li>
+              <li><strong>Multi-Timeline Puzzle Flow:</strong> Designed 14 interconnected puzzles across 3 timelines (Past: NAZI HQ, Present: College, Future: ANTI-NAZI HQ) linked by a shared Lift + Stairs footprint and central elevator hub.</li>
+              <li><strong>Puzzle Mechanics &amp; Math:</strong> Authored the 3×3 military ranking Board Game, Enigma cipher lookup table, Chem Lab H2SO4 equation (+2 distractors), and drone-gated Art Room color puzzle.</li>
+              <li><strong>Narrative &amp; Fail-State UX:</strong> Wrote the opening Collector script, 5 faculty bios, 18 team easter eggs, and a fourth-wall Developer/Designer cutscene so players don't get soft-locked after wire-cut failures.</li>
+              <li><strong>Scope &amp; Audio Pipeline:</strong> Tracked room prop checklists (dropping filler assets and specifying lightweight shaders) and an 18-cue SFX checklist (17/18 completed) inside a 90% bespoke, zero-AI pipeline.</li>
+              <li><strong>Playtest Fixes:</strong> Suggested an outline shader for interactable visibility, shrunk the map &amp; added sprinting for faster pacing, and upgraded clue hints across books, boards, and icons.</li>
             </ul>
 
             <div class="project-link-shelf">
@@ -326,14 +362,45 @@
           </div>
         </div>
 
-        <!-- Section 4: Education & Section 5: Languages (Dual Grid) -->
+        <!-- Section 3B: Ongoing Prototypes (Work in Progress) -->
+        <div class="resume-card-block">
+          <div class="resume-block-header">
+            <span class="block-gem">◆</span>
+            <h3 class="block-title">04 // ONGOING PROJECTS (WORK IN PROGRESS)</h3>
+          </div>
+          <div class="resume-wip-grid">
+            <div class="resume-wip-card">
+              <div class="rwip-top">
+                <h4 class="rwip-title">BowShock</h4>
+                <span class="rwip-tag">UNITY 2D</span>
+              </div>
+              <p class="rwip-desc">Turn-based highland bow artillery with wind physics, destructible terrain craters, and 3 arrow types (Broadhead, Split, Bomb). Includes Online Match, VS AI (1v1 / 2v2), and 2P Hotseat modes.</p>
+            </div>
+            <div class="resume-wip-card">
+              <div class="rwip-top">
+                <h4 class="rwip-title">Slot Miner</h4>
+                <span class="rwip-tag">UNITY 2D</span>
+              </div>
+              <p class="rwip-desc">Top-down slot-machine mining game: spin for gear like the Rusty Pickaxe or spawn slimes, mine gold ore, upgrade to Slot Mk.II, and slay 10 slimes to summon King Slime.</p>
+            </div>
+            <div class="resume-wip-card">
+              <div class="rwip-top">
+                <h4 class="rwip-title">Elemental Duel</h4>
+                <span class="rwip-tag">UNITY 3D</span>
+              </div>
+              <p class="rwip-desc">3D cavern exploration paired with match-3 spell duels—match gems to charge tiered Pyro Blast, Hydro Surge, Earth Barrier, and Lightning Bolt spells to defeat rivals.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Education & Section 6: Languages (Dual Grid) -->
         <div class="resume-dual-grid">
           
           <!-- Education Column -->
           <div class="resume-card-block">
             <div class="resume-block-header">
               <span class="block-gem">◆</span>
-              <h3 class="block-title">04 // EDUCATION</h3>
+              <h3 class="block-title">05 // EDUCATION</h3>
             </div>
             
             <div class="resume-edu-list">
@@ -370,7 +437,7 @@
           <div class="resume-card-block">
             <div class="resume-block-header">
               <span class="block-gem">◆</span>
-              <h3 class="block-title">05 // LANGUAGES</h3>
+              <h3 class="block-title">06 // LANGUAGES</h3>
             </div>
             
             <div class="resume-lang-list">
@@ -505,9 +572,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="assets/js/data.js?v=6"></script>
-  <script src="assets/js/audio.js?v=6"></script>
-  <script src="assets/js/canvas-bg.js?v=6"></script>
-  <script src="assets/js/app.js?v=6"></script>
+  <script src="assets/js/data.js?v=7"></script>
+  <script src="assets/js/audio.js?v=7"></script>
+  <script src="assets/js/canvas-bg.js?v=7"></script>
+  <script src="assets/js/app.js?v=7"></script>
 </body>
 </html>

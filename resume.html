@@ -424,6 +424,48 @@
       line-height: 1.35;
     }
 
+    /* Ongoing Projects (Compact 1-Page Grid) */
+    .wip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .wip-row {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-line);
+      border-radius: 3px;
+      padding: 0.45rem 0.65rem;
+    }
+
+    .wip-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.12rem;
+    }
+
+    .wip-row-title {
+      font-family: var(--font-head);
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--text-head);
+    }
+
+    .wip-row-tag {
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .wip-row-desc {
+      font-size: 7.9pt;
+      color: var(--text-muted);
+      line-height: 1.32;
+    }
+
     /* ==========================================================================
        STRICT SINGLE-PAGE PRINT STYLES
        ========================================================================== */
@@ -513,9 +555,42 @@
         color: #64748b !important;
       }
 
-      .project-box, .strength-item {
+      .project-box, .strength-item, .wip-row {
         background: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
+      }
+
+      .wip-row {
+        padding: 0.34rem 0.55rem !important;
+      }
+      .wip-row-title {
+        color: #0f172a !important;
+        font-size: 8.2pt !important;
+      }
+      .wip-row-tag {
+        color: var(--gold-dark) !important;
+        font-size: 6.4pt !important;
+      }
+      .wip-row-desc {
+        color: #475569 !important;
+        font-size: 7.5pt !important;
+        line-height: 1.28 !important;
+      }
+
+      .project-box {
+        padding: 0.62rem 0.8rem !important;
+      }
+      .bullet-list li {
+        font-size: 7.9pt !important;
+        line-height: 1.32 !important;
+        margin-bottom: 0.24rem !important;
+      }
+      .strength-item {
+        padding: 0.42rem 0.58rem !important;
+      }
+      .strength-desc {
+        font-size: 7.4pt !important;
+        line-height: 1.26 !important;
       }
 
       .project-badge {
@@ -700,7 +775,7 @@
         <div class="section">
           <h2 class="sec-title">PROFILE</h2>
           <p class="summary-text">
-            Game Designer and Level Designer pursuing a B.A. in Game Design at Backstage Pass Institute of Gaming. Specializes in <strong>3D spatial puzzle architecture</strong>, <strong>mechanics prototyping in Unity (C#)</strong>, and crafting immersive environmental storytelling. Co-creator of <strong>UI (Unwanted Internship)</strong>, a published 3D mystery on itch.io. Focused on player affordances, tight feedback loops, and zero-generative-AI bespoke craft.
+            Game Designer and Level Designer pursuing a B.A. in Game Design at Backstage Pass Institute of Gaming. Shipped <strong>UI (Unwanted Internship)</strong> on itch.io—taking it from first whiteboard flowcharts to final release. Currently prototyping <strong>BowShock</strong>, <strong>Slot Miner</strong>, and <strong>Elemental Duel</strong> in Unity. Focused on clear puzzles, tight pacing, and hands-on playtest fixes.
           </p>
         </div>
 
@@ -715,42 +790,69 @@
             </div>
             
             <div class="project-meta">
-              <span><strong>Role:</strong> Game Designer & Level Designer</span>
+              <span><strong>Role:</strong> Game &amp; Level Designer</span>
               <span><strong>Engine:</strong> Unity 3D</span>
               <span><strong>Team:</strong> 5 Devs</span>
               <span><strong>Platform:</strong> PC</span>
             </div>
 
             <ul class="bullet-list">
-              <li><strong>Multi-Timeline Progression:</strong> Designed the overarching puzzle flow spanning 3 distinct chronological eras (Retro Bunker, Chemistry Lab, Cybernetic Core) linked via a central elevator nexus.</li>
-              <li><strong>Aerial Drone Mechanic:</strong> Conceptualized and tuned the autonomous AI Drone (ALP-07) for vertical reconnaissance, duct navigation, and clue scouting.</li>
-              <li><strong>Meta UI Puzzles:</strong> Authored in-world deduction puzzles, including a clever meta puzzle where players reference visual UI components to deduce solutions.</li>
-              <li><strong>Level Staging & Sightlines:</strong> Greyboxed and staged level geometry across all 3 chambers, directing player line-of-sight to key interactables upon entry.</li>
-              <li><strong>Playtest Telemetry:</strong> Led blind playtesting sessions to tune difficulty curves and eliminate cognitive friction bottlenecks.</li>
-              <li><strong>Bespoke Asset Craft:</strong> Maintained a 90% bespoke 3D asset pipeline with zero generative AI within a multidisciplinary team.</li>
+              <li><strong>Multi-Timeline Puzzles:</strong> Designed 14 connected puzzles across 3 eras (Past, Present, Future) built on one shared Lift + Stairs footprint to keep scope manageable.</li>
+              <li><strong>Mechanics &amp; Logic:</strong> Built the 3×3 ranking Board Game math, Enigma cipher table, Chem Lab H2SO4 equation (+2 distractors), and drone-gated Art Room color puzzle.</li>
+              <li><strong>Narrative &amp; Fail-State UX:</strong> Wrote the Collector intro, 5 faculty bios, 18 team easter eggs, and a fourth-wall Developer/Designer cutscene to prevent soft-locks on wire-cut failures.</li>
+              <li><strong>Playtest Fixes &amp; Scope:</strong> Suggested an outline shader for interactables, shrunk the map &amp; added sprinting for better pacing, trimmed filler props, and tracked 17/18 SFX cues.</li>
+              <li><strong>Bespoke Pipeline:</strong> Collaborated in a 5-member team maintaining 90% custom 3D assets with zero generative AI.</li>
             </ul>
+          </div>
+        </div>
+
+        <!-- Ongoing Projects (Work in Progress) -->
+        <div class="section">
+          <h2 class="sec-title">ONGOING PROJECTS (WORK IN PROGRESS)</h2>
+          <div class="wip-list">
+            <div class="wip-row">
+              <div class="wip-row-top">
+                <span class="wip-row-title">BowShock — Highland Bow Artillery</span>
+                <span class="wip-row-tag">UNITY 2D • WIP</span>
+              </div>
+              <p class="wip-row-desc">Turn-based artillery with wind physics, destructible craters, 3 arrow types (Broadhead, Split, Bomb), Online Match, VS AI (1v1 / 2v2), and 2P Hotseat.</p>
+            </div>
+            <div class="wip-row">
+              <div class="wip-row-top">
+                <span class="wip-row-title">Slot Miner</span>
+                <span class="wip-row-tag">UNITY 2D • WIP</span>
+              </div>
+              <p class="wip-row-desc">Top-down slot-machine mining game: spin for tools like the Rusty Pickaxe or slimes, mine gold ore, upgrade to Slot Mk.II, and slay 10 slimes to summon King Slime.</p>
+            </div>
+            <div class="wip-row">
+              <div class="wip-row-top">
+                <span class="wip-row-title">Elemental Duel</span>
+                <span class="wip-row-tag">UNITY 3D • WIP</span>
+              </div>
+              <p class="wip-row-desc">3D cavern exploration paired with match-3 spell duels—charge tiered Pyro Blast, Hydro Surge, Earth Barrier, and Lightning Bolt spells to defeat rivals.</p>
+            </div>
           </div>
         </div>
 
         <!-- Design Methodology & Strengths -->
         <div class="section">
-          <h2 class="sec-title">DESIGN METHODOLOGY</h2>
+          <h2 class="sec-title">DESIGN STRENGTHS</h2>
           <div class="strengths-grid">
             <div class="strength-item">
-              <h4 class="strength-title">Rapid Whiteboxing</h4>
-              <p class="strength-desc">Prototyping spatial scales, obstacle metrics, and sightline funneling early in Unity.</p>
+              <h4 class="strength-title">Whiteboard to Build</h4>
+              <p class="strength-desc">Mapping floorplans, puzzle flowcharts, and asset checklists before jumping into Unity.</p>
             </div>
             <div class="strength-item">
-              <h4 class="strength-title">Player Affordance</h4>
-              <p class="strength-desc">Visual hierarchy, contrast signifiers, and intuitive mechanic affordances without handholding.</p>
+              <h4 class="strength-title">Clarity &amp; Affordance</h4>
+              <p class="strength-desc">Helping players spot clues and interactables naturally with clear signifiers and shaders.</p>
             </div>
             <div class="strength-item">
-              <h4 class="strength-title">Game Design Docs</h4>
-              <p class="strength-desc">Clear one-pagers, puzzle dependency graphs, and logic flowcharts for team clarity.</p>
+              <h4 class="strength-title">Scope Discipline</h4>
+              <p class="strength-desc">Reusing layouts, cutting low-impact props, and keeping 3D setups lightweight.</p>
             </div>
             <div class="strength-item">
-              <h4 class="strength-title">Iterative Feedback</h4>
-              <p class="strength-desc">Refining puzzles based on playtest observation, telemetry logs, and cognitive friction tuning.</p>
+              <h4 class="strength-title">Playtest Iteration</h4>
+              <p class="strength-desc">Fixing real friction points—tightening maps, adding sprinting, and polishing hints.</p>
             </div>
           </div>
         </div>
