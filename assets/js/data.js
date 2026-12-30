@@ -660,30 +660,33 @@ const TIMELINE_CHAMBERS = [
 // Work-in-Progress Projects displayed on the homepage
 const WIP_PROJECTS = [
   {
-    id: "wip-2d-bow-game",
-    title: "2D Bow Game",
-    tag: "2D PROTOTYPE",
+    id: "wip-bowshock",
+    title: "BowShock",
+    tag: "2D ARTILLERY",
     status: "WORK IN PROGRESS",
-    iconType: "bow",
-    meta: "Game Design • Work in Progress",
-    description: "Currently in development. Project details, design process notes, and gameplay visuals coming soon."
+    gif: "assets/images/wip/bowshock.gif",
+    caption: "BowShock — Highland Bow Artillery (sped-up Unity prototype recording showing wind physics, destructible hills, and split/bomb arrows).",
+    meta: "Game Design • Unity 2D",
+    description: "Turn-based highland bow artillery with wind physics, destructible terrain craters, and 3 arrow types (Broadhead, Split, Bomb). Built with Online Match, VS AI (1v1 / 2v2), and 2P Hotseat modes."
   },
   {
-    id: "wip-slot-game",
-    title: "Slot Game",
-    tag: "SYSTEMS CONCEPT",
+    id: "wip-slotminer",
+    title: "Slot Miner",
+    tag: "ACTION / SYSTEMS",
     status: "WORK IN PROGRESS",
-    iconType: "slot",
-    meta: "Game Design • Concept & Mechanics",
-    description: "Early 3-reel slot machine concept exploring spin inputs and output mechanics. Full breakdown and visuals coming soon."
+    gif: "assets/images/wip/slotminer.gif",
+    caption: "Slot Miner — Top-down Unity prototype (sped-up recording showing slot spins, gold mining, slime combat, and rig upgrades).",
+    meta: "Game Design • Unity 2D",
+    description: "Spin a 3-reel slot rig to pull gear like the Rusty Pickaxe or spawn slimes, mine gold ore, upgrade to Slot Mk.II, and slay 10 slimes to summon King Slime."
   },
   {
-    id: "wip-magic-game",
-    title: "Magic Game",
-    tag: "IN DEVELOPMENT",
+    id: "wip-elementalduel",
+    title: "Elemental Duel",
+    tag: "MATCH-3 RPG",
     status: "WORK IN PROGRESS",
-    iconType: "magic",
-    meta: "Game Design • Work in Progress",
-    description: "Currently in development. Project details, design process notes, and gameplay visuals coming soon."
+    gif: "assets/images/wip/elementalduel.gif",
+    caption: "Elemental Duel — 3D cavern exploration + match-3 spell duel prototype (sped-up Unity recording).",
+    meta: "Game Design • Unity 3D",
+    description: "Explore Dark Waters Cavern and enter 1v1 elemental duels—match gems to charge tiered Pyro Blast, Hydro Surge, Earth Barrier, and Lightning Bolt spells to vanquish rivals."
   }
 ];
